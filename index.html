@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #151515;
+      --border: #222;
+      --accent: #c8ff00;
+      --accent-dim: rgba(200, 255, 0, 0.08);
+      --text: #e8e8e0;
+      --muted: #888;
+      --heading-font: 'DM Serif Display', Georgia, serif;
+      --body-font: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.75;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Header */
+    header {
+      padding: 60px 0 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(200,255,0,0.2);
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 24px 28px;
+      margin-bottom: 56px;
+    }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+    }
+
+    .toc li {
+      counter-increment: toc;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .toc li::before {
+      content: counter(toc, decimal-leading-zero);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+      min-width: 22px;
+    }
+
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .toc a:hover { color: var(--accent); }
+
+    /* Sections */
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 24px;
+    }
+
+    h2 {
+      font-family: var(--heading-font);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    h2 .num {
+      font-family: var(--body-font);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(200,255,0,0.15);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0;
+    }
+
+    p { margin-bottom: 16px; color: #c8c8c0; }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      margin: 0 0 16px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    ul li, ol li {
+      padding: 6px 0 6px 22px;
+      position: relative;
+      color: #c8c8c0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    strong { color: var(--text); font-weight: 500; }
+
+    /* Callout box */
+    .callout {
+      background: var(--accent-dim);
+      border: 1px solid rgba(200,255,0,0.15);
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .callout p { color: #d4e8a0; margin: 0; font-size: 14px; }
+
+    /* Contact block */
+    .contact-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+      margin-top: 24px;
+    }
+
+    .contact-block .label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .contact-block a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    /* Divider */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 52px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .footer-tag {
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 40px 0 36px; }
+      .toc, .contact-block { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="badge">Legal Document</div>
+    <h1>Privacy <em>Policy</em></h1>
+    <p class="meta">Last updated: April 13, 2026 &nbsp;·&nbsp; Effective immediately</p>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#s1">Information We Collect</a></li>
+      <li><a href="#s2">How We Use Your Information</a></li>
+      <li><a href="#s3">Facebook Platform Data</a></li>
+      <li><a href="#s4">Data Sharing & Disclosure</a></li>
+      <li><a href="#s5">Data Retention</a></li>
+      <li><a href="#s6">Your Rights & Choices</a></li>
+      <li><a href="#s7">Security</a></li>
+      <li><a href="#s8">Children's Privacy</a></li>
+      <li><a href="#s9">Changes to This Policy</a></li>
+      <li><a href="#s10">Contact Us</a></li>
+    </ol>
+  </nav>
+
+  <div class="callout">
+    <p>This Privacy Policy describes how <strong>[Your App Name]</strong> ("we", "us", or "our") collects, uses, and shares information when you use our application, including through Facebook Login and the Meta Platform.</p>
+  </div>
+
+  <section id="s1">
+    <h2><span class="num">01</span> Information We Collect</h2>
+    <p>We collect information you provide directly, information from the Facebook platform, and information collected automatically when you use our app.</p>
+    <p><strong>Information you provide:</strong></p>
+    <ul>
+      <li>Name and profile information when you register</li>
+      <li>Content you create or submit within the app</li>
+      <li>Communications you send to us</li>
+    </ul>
+    <p><strong>Information from Facebook:</strong> When you log in with Facebook, we may receive the following depending on the permissions you grant:</p>
+    <ul>
+      <li>Your Facebook user ID, name, and profile picture</li>
+      <li>Email address (if permission granted)</li>
+      <li>Public profile information</li>
+      <li>Friend list (only if explicitly requested and permitted)</li>
+    </ul>
+    <p><strong>Automatically collected information:</strong></p>
+    <ul>
+      <li>Device type, operating system, and browser</li>
+      <li>IP address and approximate location</li>
+      <li>Usage data, page views, and interaction logs</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section id="s2">
+    <h2><span class="num">02</span> How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li>Provide, operate, and improve our application</li>
+      <li>Authenticate users via Facebook Login</li>
+      <li>Personalize your experience within the app</li>
+      <li>Respond to your inquiries and support requests</li>
+      <li>Send service-related communications</li>
+      <li>Detect and prevent fraud or misuse</li>
+      <li>Comply with legal obligations</li>
+    </ul>
+    <p>We will not use your Facebook data for advertising purposes or sell it to third parties.</p>
+  </section>
+
+  <hr>
+
+  <section id="s3">
+    <h2><span class="num">03</span> Facebook Platform Data</h2>
+    <p>Our app uses the Meta (Facebook) Platform. By connecting your Facebook account, you agree to Meta's <a href="https://www.facebook.com/terms" target="_blank" style="color: var(--accent);">Terms of Service</a> and <a href="https://www.facebook.com/privacy/policy" target="_blank" style="color: var(--accent);">Privacy Policy</a>.</p>
+    <p>We only request Facebook permissions that are necessary for core app functionality. We adhere to Meta's Platform Terms and Developer Policies, including:</p>
+    <ul>
+      <li>We do not store Facebook data beyond what is necessary</li>
+      <li>We do not use Facebook data for unauthorized purposes</li>
+      <li>Users can revoke app access at any time via Facebook Settings → Apps and Websites</li>
+      <li>Upon revocation, we will delete associated Facebook data within 30 days</li>
+    </ul>
+    <div class="callout">
+      <p>You can manage or remove app permissions at any time by visiting <strong>facebook.com → Settings → Security and Login → Apps and Websites</strong>.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="s4">
+    <h2><span class="num">04</span> Data Sharing & Disclosure</h2>
+    <p>We do not sell, trade, or rent your personal information. We may share data only in the following limited circumstances:</p>
+    <ul>
+      <li><strong>Service providers:</strong> Trusted vendors who assist in operating our service (e.g., hosting, analytics), under confidentiality agreements</li>
+      <li><strong>Legal requirements:</strong> When required by law, court order, or government authority</li>
+      <li><strong>Business transfers:</strong> In the event of a merger, acquisition, or sale of assets, users will be notified</li>
+      <li><strong>With your consent:</strong> For any other purpose with your explicit consent</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section id="s5">
+    <h2><span class="num">05</span> Data Retention</h2>
+    <p>We retain your personal information only as long as necessary to provide our service or as required by law. Specifically:</p>
+    <ul>
+      <li>Account data is retained while your account is active</li>
+      <li>Facebook-derived data is deleted within 30 days of access revocation</li>
+      <li>You may request deletion of your account and data at any time</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section id="s6">
+    <h2><span class="num">06</span> Your Rights & Choices</h2>
+    <p>Depending on your location, you may have the following rights regarding your personal data:</p>
+    <ul>
+      <li><strong>Access:</strong> Request a copy of the data we hold about you</li>
+      <li><strong>Correction:</strong> Request correction of inaccurate data</li>
+      <li><strong>Deletion:</strong> Request deletion of your personal data</li>
+      <li><strong>Portability:</strong> Receive your data in a portable format</li>
+      <li><strong>Objection:</strong> Object to certain types of data processing</li>
+      <li><strong>Withdraw consent:</strong> Revoke previously given consent at any time</li>
+    </ul>
+    <p>To exercise any of these rights, contact us at the email listed below. We will respond within 30 days.</p>
+  </section>
+
+  <hr>
+
+  <section id="s7">
+    <h2><span class="num">07</span> Security</h2>
+    <p>We implement industry-standard security measures including encryption in transit (TLS/HTTPS), access controls, and regular security reviews. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.</p>
+    <p>If you believe your account has been compromised, contact us immediately.</p>
+  </section>
+
+  <hr>
+
+  <section id="s8">
+    <h2><span class="num">08</span> Children's Privacy</h2>
+    <p>Our application is not directed at children under the age of 13 (or 16 in certain jurisdictions). We do not knowingly collect personal information from children. If we learn that we have inadvertently collected such data, we will delete it promptly. If you believe a child has provided us with personal data, please contact us.</p>
+  </section>
+
+  <hr>
+
+  <section id="s9">
+    <h2><span class="num">09</span> Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we will revise the "Last updated" date at the top and, where appropriate, notify users via email or in-app notice. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+  </section>
+
+  <hr>
+
+  <section id="s10">
+    <h2><span class="num">10</span> Contact Us</h2>
+    <p>If you have questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact us:</p>
+    <div class="contact-block">
+      <div class="label">App Name</div>
+      <p style="color:#fff; margin-bottom:16px;">[Your App Name]</p>
+      <div class="label">Email</div>
+      <p style="margin-bottom:16px;"><a href="mailto:privacy@yourapp.com">privacy@yourapp.com</a></p>
+      <div class="label">Developer / Company</div>
+      <p style="margin:0; color:#c8c8c0;">[Your Name or Company], [City, Country]</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 [Your App Name]. All rights reserved.</p>
+    <span class="footer-tag">v1.0 · GitHub Pages</span>
+  </footer>
+
+</div>
+</body>
+</html>
